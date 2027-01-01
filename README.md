@@ -4,14 +4,14 @@
 
 운전자는 차 화면에서 동승자를 태울 자리를 도로의 어느 쪽 인도인지까지 정합니다. 동승자는 문자로 받은 링크 하나로 그 자리와 다가오는 차를 봅니다.
 
-이 저장소에는 Android 앱(Pleos 차량 앱과 Android Auto)이 있습니다. iPhone · CarPlay 앱과 동승자 App Clip은 [hyundai-way-team/ios](https://github.com/hyundai-way-team/ios)로 옮겼습니다. 서버는 이 저장소에서 뺐습니다(서버가 마지막으로 들어 있던 커밋은 `e0a67dd`입니다).
+이 저장소에는 Android 앱(Pleos 차량 앱과 Android Auto)이 있습니다. iPhone · CarPlay 앱과 동승자 App Clip은 [team-way-point/ios](https://github.com/team-way-point/ios)로 옮겼습니다. 서버는 이 저장소에서 뺐습니다(서버가 마지막으로 들어 있던 커밋은 `e0a67dd`입니다).
 
 ![WAY 소개: 도착하면 바로 타고 출발하는 1분 픽업 서비스. 1분 대기 타이머가 15초 남은 차 화면(D-09)과 핀이 정차 금지 구간에 걸려 경고가 뜬 핀 맞추기 화면(D-04)](docs/readme/hero.jpg)
 
 ## APK
 
 - 파일: `way-point_way_release.apk` (release 빌드, 약 115MB)
-- 위치: [GitHub Release v1.0](https://github.com/hyundai-way-team/android/releases/tag/v1.0) ([바로 받기](https://github.com/hyundai-way-team/android/releases/download/v1.0/way-point_way_release.apk))
+- 위치: [GitHub Release v1.0](https://github.com/team-way-point/android/releases/tag/v1.0) ([바로 받기](https://github.com/team-way-point/android/releases/download/v1.0/way-point_way_release.apk))
 - GitHub 저장소에 올릴 수 있는 파일 크기(100MB)를 넘어서 Release에 올렸습니다. [`apk/`](apk/) 폴더에도 같은 안내가 있습니다.
 
 ## 실행 방법
@@ -275,6 +275,7 @@ GitHub Actions 워크플로는 `.github/workflows/android.yml`입니다. `develo
 
 - `./gradlew test assembleDebug`로 모든 모듈의 단위 테스트를 하고 디버그 APK를 만듭니다. 모듈 이름을 적지 않아서 새 모듈도 함께 실행됩니다. APK는 실행 결과의 Artifacts(`debug-apks`)에 14일 남습니다. 문서·`tools`·`apk` 파일만 바뀌면 실행되지 않습니다.
 - 손으로 실행하는 버튼(Run workflow)은 워크플로 파일이 기본 브랜치 `main`에 들어간 뒤에 보입니다. 그 전에는 PR과 push에서만 실행됩니다.
+- 실행이 끝나면 성공과 실패를 Discord 채널에 알립니다. 웹훅 주소는 저장소의 Actions 시크릿 `DISCORD_WEBHOOK_URL`에 넣습니다. 시크릿이 없으면 알림만 건너뛰고, 알림을 보내지 못해도 CI 결과는 바뀌지 않습니다.
 - Gradle 캐시는 MIT 라이선스인 `cache-provider: basic`을 씁니다. 캐시는 `develop`·`main`에서만 저장하고, PR은 읽기만 합니다.
 - Gradle은 Maven Central보다 Google Cloud Storage에 있는 Maven Central 미러(`maven-central.storage-download.googleapis.com`)를 먼저 봅니다(`settings.gradle.kts`). GitHub 러너는 여러 사람이 IP를 같이 써서 Maven Central이 `429 Too Many Requests`로 막는 일이 잦고, 그러면 캐시가 없는 빌드가 Maven Central에만 있는 Hilt 플러그인을 받지 못해 실패했습니다. 미러에 없는 플러그인은 Gradle Plugin Portal에서, 나머지는 Maven Central에서 받습니다. Pleos SDK(`ai.pleos.*`)는 Pleos 저장소에서만 찾습니다.
 
